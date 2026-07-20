@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ëtalik · IDFR · Proposition Refonte Site Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue: #0E59F2;
+    --blue-dark: #0A3FB0;
+    --blue-tint: #EAF0FE;
+    --blue-tint2: #D5E1FD;
+    --idfr-blue: #4CA8E3;
+    --idfr-blue-soft: #EAF6FF;
+    --ink: #1C1C25;
+    --ink-soft: #55586B;
+    --line: #E2E6F5;
+    --card: #F7F9FF;
+    --white: #FFFFFF;
+    --warn: #D97706;
+    --warn-bg: #FEF3E2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk', sans-serif;}
+  section{
+    min-height:100vh;
+    padding:100px 8vw 80px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue);
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--blue);
+    display:inline-block;
+    border-radius:2px;
+  }
+  h2.title{font-size:clamp(28px,3.6vw,44px); font-weight:600; margin-bottom:16px; letter-spacing:-0.01em;}
+  .subtitle{font-size:18px; color:var(--ink-soft); max-width:720px; margin-bottom:40px;}
+  .fill-note{
+    display:inline-block;
+    background:var(--warn-bg);
+    color:var(--warn);
+    font-size:13px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:5px;
+    font-family:'Inter',sans-serif;
+  }
+
+  #progress-bar{
+    position:fixed; top:0; left:0; height:3px; background:var(--blue);
+    width:0%; z-index:200; transition:width .1s linear;
+  }
+
+  #nav-dots{
+    position:fixed;
+    right:28px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    z-index:100;
+  }
+  #nav-dots a{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--line);
+    display:block;
+    transition:all .25s;
+  }
+  #nav-dots a.active{ background:var(--blue); width:10px; height:24px; border-radius:5px; }
+  @media (max-width:900px){ #nav-dots{display:none;} }
+
+  #topbar{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 8vw;
+    z-index:99;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  #topbar .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:19px;
+    display:flex; align-items:center; gap:8px;
+  }
+  #topbar .logo .sq{
+    width:26px; height:26px; background:var(--blue); border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:14px; font-weight:700;
+  }
+  #topbar .meta{ font-size:13px; color:var(--ink-soft); }
+
+  #s-cover{
+    background:linear-gradient(135deg, var(--blue-tint2) 0%, #F7F9FF 55%, #FFFFFF 100%);
+    text-align:left;
+    justify-content:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  #s-cover .blob{
+    position:absolute; width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, rgba(14,89,242,0.10), transparent 70%);
+    top:-200px; right:-200px;
+    animation:float 12s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{transform:translate(0,0);} 50%{transform:translate(-30px,30px);} }
+  #s-cover .tag{
+    display:inline-block;
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--blue);
+    margin-bottom:28px;
+    width:fit-content;
+  }
+  #s-cover h1{
+    font-size:clamp(38px,5.6vw,68px);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    max-width:900px;
+  }
+  #s-cover .accent{color:var(--blue);}
+  #s-cover .desc{
+    font-size:19px; color:var(--ink-soft); max-width:560px; margin-top:24px;
+  }
+  #s-cover .cover-meta{
+    position:absolute; bottom:56px; left:8vw; right:8vw;
+    display:flex; gap:0; flex-wrap:wrap;
+    border-top:1px solid var(--line); padding-top:24px;
+  }
+  #s-cover .cover-meta div{
+    font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em;
+    padding-right:40px; margin-right:40px; border-right:1px solid var(--line);
+  }
+  #s-cover .cover-meta div:last-child{ border-right:none; margin-right:0; padding-right:0; }
+  #s-cover .cover-meta strong{display:block; font-family:'Space Grotesk',sans-serif; font-size:18px; color:var(--ink); font-weight:600; margin-bottom:6px; text-transform:none; letter-spacing:normal;}
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width:900px){ .grid2,.grid3,.grid4{grid-template-columns:1fr;} }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px -12px rgba(14,89,242,0.18);
+    border-color:var(--blue);
+  }
+  .card h3{font-size:17px; font-weight:600; margin-bottom:10px;}
+  .card p{font-size:14.5px; color:var(--ink-soft);}
+
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  th{
+    text-align:left; padding:12px 16px; background:var(--blue);
+    color:#fff; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.03em;
+  }
+  th:first-child{border-radius:10px 0 0 0;}
+  th:last-child{border-radius:0 10px 0 0;}
+  td{padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:var(--card);}
+  tbody tr:hover td{ background:var(--blue-tint); }
+  .badge{
+    display:inline-block; font-size:11.5px; font-weight:700; padding:3px 9px;
+    border-radius:20px; text-transform:uppercase; letter-spacing:.03em;
+  }
+  .b-prio{background:#FEE2E2; color:#B91C1C;}
+  .b-indisp{background:var(--blue-tint); color:var(--blue-dark);}
+  .b-reco{background:#E9F9EE; color:#15803D;}
+  .b-opt{background:#F1F1F4; color:#52525B;}
+
+  .num-tag{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px;
+    color:var(--blue); background:var(--blue-tint); width:28px; height:28px;
+    display:flex; align-items:center; justify-content:center; border-radius:8px;
+    margin-bottom:12px;
+  }
+
+  .callout{
+    border-left:3px solid var(--blue);
+    background:var(--blue-tint);
+    padding:18px 22px;
+    border-radius:0 12px 12px 0;
+    font-size:14.5px;
+  }
+  .callout.warn{border-left-color:var(--warn); background:var(--warn-bg);}
+  .callout strong{display:block; margin-bottom:4px; font-size:13px; text-transform:uppercase; letter-spacing:.03em;}
+
+  ul.clean{list-style:none;}
+  ul.clean li{
+    padding:10px 0 10px 26px; position:relative; font-size:14.5px; color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+  }
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{
+    content:"→"; position:absolute; left:0; color:var(--blue); font-weight:700;
+  }
+
+  .footer-slide{
+    position:absolute; bottom:28px; left:8vw; font-size:12px; color:#A0A3B5;
+  }
+
+  .idfr-zone{
+    background:var(--idfr-blue-soft);
+    border:1px solid #C7E6FA;
+    border-radius:16px;
+    padding:28px;
+  }
+  .swatch-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .swatch{
+    width:56px; height:56px; border-radius:10px; display:flex; align-items:flex-end;
+    padding:6px; font-size:9px; color:#fff; font-weight:600; font-family:monospace;
+    transition:transform .2s;
+  }
+  .swatch:hover{ transform:scale(1.08); }
+
+  .total-row td{font-weight:700; background:var(--blue-tint); font-size:15px; color:var(--blue-dark);}
+
+  .tech-pill{
+    display:inline-block; padding:6px 14px; border-radius:20px; background:var(--white);
+    border:1px solid var(--line); font-size:13px; font-weight:600; margin:4px; color:var(--ink);
+    transition:all .2s;
+  }
+  .tech-pill:hover{ border-color:var(--blue); color:var(--blue); background:var(--blue-tint); }
+
+  .cta-btn{
+    display:inline-block; background:var(--blue); color:#fff; font-weight:600;
+    padding:10px 22px; border-radius:24px; text-decoration:none; font-size:14px;
+    transition:all .2s;
+  }
+  .cta-btn:hover{ background:var(--blue-dark); transform:translateY(-2px); }
+
+  .sketch-badge{
+    position:absolute; top:52px; right:14px; background:var(--warn); color:#fff;
+    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    padding:4px 10px; border-radius:20px; z-index:5;
+  }
+  .mockup{
+    position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 20px 40px -20px rgba(14,89,242,0.25); background:#fff;
+  }
+  .mockup .mk-nav{
+    display:flex; align-items:center; justify-content:space-between; padding:12px 20px;
+    border-bottom:1px solid var(--line); font-size:10px; color:var(--ink-soft); font-weight:600;
+  }
+  .mockup .mk-nav span{ color:#4CA8E3; font-weight:700; font-size:12px; font-family:'Space Grotesk',sans-serif;}
+  .mockup .mk-hero{
+    background:linear-gradient(135deg,#4CA8E3,#3E81AF); padding:36px 24px; color:#fff;
+  }
+  .mockup .mk-hero h4{ font-family:'Space Grotesk',sans-serif; font-size:22px; margin-bottom:8px; }
+  .mockup .mk-hero p{ font-size:11px; opacity:.9; max-width:260px; margin-bottom:16px; }
+  .mockup .mk-btns{ display:flex; gap:8px; }
+  .mockup .mk-btns span{
+    font-size:10px; font-weight:700; padding:7px 14px; border-radius:20px;
+  }
+  .mockup .mk-btn-fill{ background:#fff; color:#3E81AF; }
+  .mockup .mk-btn-line{ border:1px solid #fff; color:#fff; }
+
+  .timeline{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:20px;}
+  @media (max-width:900px){ .timeline{grid-template-columns:1fr;} }
+  .tl-step{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
+    position:relative; transition:transform .25s, box-shadow .25s;
+  }
+  .tl-step:hover{ transform:translateY(-4px); box-shadow:0 14px 28px -10px rgba(14,89,242,0.2); }
+  .tl-num{
+    width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Space Grotesk',sans-serif;
+    margin-bottom:12px; font-size:14px;
+  }
+  .tl-step h4{font-size:14.5px; font-weight:600; margin-bottom:4px;}
+  .tl-step .tl-week{font-size:12px; color:var(--blue); font-weight:600; margin-bottom:8px;}
+  .tl-step p{font-size:12.5px; color:var(--ink-soft);}
+
+  #s-contact{
+    background:linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    color:#fff;
+    text-align:center;
+    align-items:center;
+    border-bottom:none;
+  }
+  #s-contact h2{color:#fff; font-size:clamp(32px,4.5vw,52px);}
+  #s-contact p{color:#D5E1FD; font-size:18px; max-width:520px; margin:16px auto 0;}
+  #s-contact .contact-row{
+    margin-top:48px; display:flex; gap:0; justify-content:center; flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,0.25); padding-top:28px;
+  }
+  #s-contact .contact-row div{
+    font-size:13px; color:#D5E1FD; padding:0 32px; border-right:1px solid rgba(255,255,255,0.25);
+  }
+  #s-contact .contact-row div:last-child{ border-right:none; }
+  #s-contact .contact-row strong{display:block; font-size:18px; margin-bottom:6px; font-weight:600;}
+
+  @media print{
+    #nav-dots, #topbar, #progress-bar{display:none;}
+    section{min-height:auto; page-break-after:always; padding:40px;}
+    .reveal{opacity:1 !important; transform:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<div id="topbar">
+  <div class="logo"><img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556023/etalik_logo_lnq3lt.jpg" alt="ëtalik" style="height:38px; border-radius:5px;"></div>
+  <div class="meta">Proposition · Groupe Île-de-France Rassemblée · Confidentiel</div>
+</div>
+
+<nav id="nav-dots">
+  <a href="#s-cover"></a><a href="#s-qui"></a><a href="#s-lecture"></a><a href="#s-hypotheses"></a>
+  <a href="#s-perimetre"></a><a href="#s-da"></a><a href="#s-technique"></a><a href="#s-access"></a>
+  <a href="#s-references"></a><a href="#s-orga"></a><a href="#s-calendrier"></a><a href="#s-devis"></a>
+  <a href="#s-contractuel"></a><a href="#s-contact"></a>
+</nav>
+
+<section id="s-cover">
+  <div class="blob"></div>
+  <span class="tag reveal">Appel à propositions · RFP</span>
+  <h1 class="reveal">Refonte du site institutionnel<br><span class="accent">Île-de-France Rassemblée</span></h1>
+  <p class="desc reveal">Proposition technique, créative et financière présentée par ëtalik, en réponse au cahier des charges du 13.07.2026.</p>
+  <div class="cover-meta reveal">
+    <div><strong>18.08.2026</strong>Date de remise</div>
+    <div><strong>ëtalik</strong>Filiale LYS INVEST, Marseille</div>
+    <div><strong>Confidentiel</strong>Diffusion restreinte</div>
+  </div>
+</section>
+
+<section id="s-qui">
+  <span class="eyebrow reveal">Présentation du prestataire · 9.1</span>
+  <h2 class="title reveal">Qui sommes-nous</h2>
+  <p class="subtitle reveal">ëtalik est une ESN (Entreprise de Services du Numérique) spécialisée dans l'accompagnement des entreprises et institutions pour leur transformation digitale et le développement de solutions web et applicatives sur mesure. Nous réalisons nos projets au forfait, avec la possibilité d'intégrer des modules développés sur mesure pour répondre précisément aux besoins de chaque client. Présents à Marseille, Paris et Madagascar.</p>
+  <div class="grid3 reveal">
+    <div class="card">
+      <h3>Structure</h3>
+      <p>ëtalik a été créée le 1<sup>er</sup> juin 2022, moins de 50 salariés à ce jour. Une structure agile, à taille humaine, capable de mobiliser une équipe dédiée sans lourdeur organisationnelle.</p>
+    </div>
+    <div class="card">
+      <h3>Méthodologie</h3>
+      <p>Approche Agile/Scrum, pilotage sous JIRA. Cycle en 4 phases : cadrage &amp; analyse des besoins, conception &amp; réalisation, tests &amp; assurance qualité, déploiement &amp; maintenance.</p>
+    </div>
+    <div class="card">
+      <h3>Notre engagement</h3>
+      <p>Une solution personnalisée et adaptée à vos besoins, en toute transparence tout au long du projet, avec une disponibilité d'équipe garantie par nos méthodes Agile et Scrum.</p>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:24px;">
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:8px; font-weight:600;">TECHNOLOGIES MAÎTRISÉES</p>
+    <span class="tech-pill">Shopify</span><span class="tech-pill">PHP</span><span class="tech-pill">Symfony</span>
+    <span class="tech-pill">JavaScript</span><span class="tech-pill">Python</span><span class="tech-pill">Node.js</span>
+    <span class="tech-pill">React</span><span class="tech-pill">Flutter</span><span class="tech-pill">.NET</span>
+    <span class="tech-pill">WordPress</span>
+  </div>
+  <div class="callout reveal" style="margin-top:20px;">
+    <strong>Exemple de design system livré à un client précédent · 9.1</strong>
+    <p style="margin-top:8px; font-size:14px; color:var(--ink-soft);">Preuve de capacité sur des projets comparables, rendu final en ligne :</p>
+    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+      <a href="https://www.riester.fr/le-groupe-riester" target="_blank" class="cta-btn">Riester</a>
+      <a href="https://espaceh.fr/" target="_blank" class="cta-btn">Espace H</a>
+      <a href="https://www.camping-car-evasion.fr/" target="_blank" class="cta-btn">Camping-Car Évasion</a>
+    </div>
+  </div>
+  <div class="footer-slide">02 / 14 · Présentation du prestataire</div>
+</section>
+
+<section id="s-lecture">
+  <span class="eyebrow reveal">Compréhension du contexte</span>
+  <h2 class="title reveal">Notre lecture du dossier</h2>
+  <p class="subtitle reveal">Un site à double temporalité, porté par une exigence de sobriété et de preuve.</p>
+  <div class="grid2 reveal">
+    <div class="card">
+      <div class="num-tag">01</div>
+      <h3>Phase 1 · Site institutionnel</h3>
+      <p>Vitrine du bilan, de l'activité régionale et de la communication politique courante du groupe. Lancement visé automne 2026, objet de cette consultation.</p>
+    </div>
+    <div class="card">
+      <div class="num-tag">02</div>
+      <h3>Phase 2 · Dispositif de campagne (2027-2028)</h3>
+      <p>Hors périmètre de développement actuel, mais l'architecture Phase 1 doit permettre cette bascule sans refonte majeure. Point d'attention constant dans nos choix techniques.</p>
+    </div>
+  </div>
+  <div class="callout reveal" style="margin-top:32px;">
+    <strong>Notre compréhension du ton attendu</strong>
+    Une communication de sortant, pas d'opposant : valoriser le bilan 2016-2026 avec des faits vérifiables, répondre aux attaques sur un registre factuel, jamais polémique. La page Bilan comme cœur du site, pas comme rubrique secondaire.
+  </div>
+  <div class="footer-slide">03 / 14 · Contexte stratégique</div>
+</section>
+
+<section id="s-hypotheses">
+  <span class="eyebrow reveal">Cadrage préalable</span>
+  <h2 class="title reveal">Hypothèses de travail</h2>
+  <p class="subtitle reveal">Points de clarification identifiés à la lecture du cahier des charges, retenus comme hypothèses pour établir ce chiffrage.</p>
+  <ul class="clean reveal">
+    <li>Le module de don avec simulation fiscale en temps réel est traité comme hors périmètre de développement (section 4.3), et n'est donc pas chiffré dans cette proposition.</li>
+    <li>L'espace presse dédié avec kit presse téléchargeable est traité comme inclus dans le Lot 1, page Actualités (section 4.1).</li>
+    <li>La mention « Réalisations 2016-2028 » en page Bilan est comprise comme portant sur les réalisations 2016-2026, cohérente avec le principe de valorisation par le bilan prouvé.</li>
+    <li>Le Lot 1 est chiffré comme cinq livrables distincts (Présentation, Bilan, S'engager, Actualités, Désintox) pour permettre un séquencement de mise en production plus lisible.</li>
+    <li>Aucune enveloppe budgétaire indicative n'ayant été communiquée, ce chiffrage est établi sur la base du périmètre fonctionnel strict décrit en section 4.</li>
+    <li>L'hébergement est ouvert au nom du groupe IDFR (conforme à la réversibilité exigée en section 6) et administré par ëtalik dans le cadre du contrat de maintenance, sauf préférence contraire du client.</li>
+  </ul>
+  <div class="footer-slide">04 / 14 · Hypothèses et points de clarification</div>
+</section>
+
+<section id="s-perimetre">
+  <span class="eyebrow reveal">Réponse technique et créative · 25%</span>
+  <h2 class="title reveal">Périmètre fonctionnel proposé</h2>
+  <p class="subtitle reveal">Séquencement en deux lots, conforme à la logique de priorisation du cahier des charges.</p>
+  <table class="reveal">
+    <tr><th>Fonctionnalité</th><th>Lot</th><th>Priorité</th></tr>
+    <tr><td>Page Présentation « Nos élus » (carte interactive, trombinoscope filtrable)</td><td>Lot 1</td><td><span class="badge b-prio">Socle prioritaire</span></td></tr>
+    <tr><td>Page Bilan (réalisations par thématique, frise chronologique)</td><td>Lot 1</td><td><span class="badge b-prio">Socle prioritaire</span></td></tr>
+    <tr><td>Page « S'engager » (boîte à outils militante)</td><td>Lot 1</td><td><span class="badge b-prio">Socle prioritaire</span></td></tr>
+    <tr><td>Page Actualités + espace presse dédié</td><td>Lot 1</td><td><span class="badge b-prio">Socle prioritaire</span></td></tr>
+    <tr><td>Page Désintox (fact-checking structuré)</td><td>Lot 1</td><td><span class="badge b-prio">Socle prioritaire</span></td></tr>
+    <tr><td>Bandeau d'accueil vidéo (hero)</td><td>Lot 2</td><td><span class="badge b-indisp">Indispensable</span></td></tr>
+    <tr><td>Capture email page d'accueil</td><td>Lot 2</td><td><span class="badge b-indisp">Indispensable</span></td></tr>
+    <tr><td>Vidéos intégrées natives, Agenda institutionnel, Adhésion segmentée, Pop-up capture email, Partage multi-canal</td><td>Lot 2</td><td><span class="badge b-reco">Recommandé</span></td></tr>
+    <tr><td>Canal de messagerie officiel, FAQ + recherche interne, Archives des interventions</td><td>Options</td><td><span class="badge b-opt">Optionnel</span></td></tr>
+  </table>
+  <div class="footer-slide">05 / 14 · Périmètre fonctionnel</div>
+</section>
+
+<section id="s-da">
+  <span class="eyebrow reveal">Direction artistique · 20%</span>
+  <h2 class="title reveal">Direction artistique</h2>
+  <p class="subtitle reveal">Une DA en cohérence avec votre maquette Figma de référence : sobre, institutionnelle, contemporaine.</p>
+  <div class="grid2 reveal">
+    <div class="idfr-zone">
+      <h3 style="color:var(--blue-dark);">Palette de référence identifiée</h3>
+      <p style="color:#2A5F82; font-size:14px;">Extraite de votre maquette de référence, à affiner avec l'Annexe C (charte graphique complète).</p>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#4CA8E3;">#4CA8E3</div>
+        <div class="swatch" style="background:#3E81AF;">#3E81AF</div>
+        <div class="swatch" style="background:#FFFFFF; color:#333; border:1px solid #ddd;">#FFF</div>
+        <div class="swatch" style="background:#1C1C25;">#1C1C25</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Notre méthode</h3>
+      <p>Nous ne proposons pas un design final imposé mais une méthodologie : ateliers de cadrage avec l'équipe communication, déclinaison du design system existant (logo, bleu institutionnel, typographies) sur l'ensemble des gabarits, cohérence desktop/tablette/mobile validée à chaque étape.</p>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:28px;">
+    <div class="mockup" style="max-width:640px;">
+      <span class="sketch-badge">Ébauche · non contractuelle</span>
+      <div class="mk-nav"><span>Île-de-France Rassemblée</span><div>Bilan · Désintox · Actualités · Nos élus · S'engager</div></div>
+      <div class="mk-hero">
+        <h4>Île-de-France Rassemblée</h4>
+        <p>Ensemble pour construire une région plus juste, solidaire et durable.</p>
+        <div class="mk-btns">
+          <span class="mk-btn-fill">Je m'engage</span>
+          <span class="mk-btn-line">Notre Bilan</span>
+          <span class="mk-btn-line">Désintox</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin-top:12px;">Direction esquissée à partir de votre maquette Figma et de votre palette actuelle. Une simple base de discussion pour l'atelier de cadrage, pas notre proposition finale.</p>
+    <a href="https://www.figma.com/proto/ypqbMXjVAcn8w4OaWSOI4d/Ile-de-France?node-id=41-3&p=f&t=r1M6WEsRyfYVwr7D-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" class="cta-btn" style="margin-top:14px;">Voir la maquette Figma de référence</a>
+  </div>
+  <div class="callout reveal" style="margin-top:28px;">
+    <strong>Notre engagement de cohérence</strong>
+    Toute proposition de direction artistique sera présentée en regard direct de votre maquette Figma et de votre charte graphique (Annexe C), avant tout développement, pour validation par votre équipe communication.
+  </div>
+  <div class="footer-slide">06 / 14 · Direction artistique</div>
+</section>
+
+<section id="s-technique">
+  <span class="eyebrow reveal">Solidité technique et évolutivité · 20%</span>
+  <h2 class="title reveal">Choix technique et évolutivité</h2>
+  <p class="subtitle reveal">Un socle CMS pensé pour l'autonomie éditoriale aujourd'hui, et l'extension vers la Phase 2 demain.</p>
+  <div class="grid2 reveal">
+    <div class="card">
+      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556036/wordpress-logo-wordpress-icon-transparent-free-png_uscsxl.webp" alt="WordPress" style="height:36px; margin-bottom:12px;">
+      <h3>WordPress, socle de développement custom</h3>
+      <p>Aucun thème du commerce ni page builder généraliste : un socle éprouvé, développé et réutilisé sur nos précédents projets web/CMS, garantissant autonomie éditoriale complète (workflow brouillon → relecture → publication, droits différenciés) et performance maîtrisée.</p>
+    </div>
+    <div class="card">
+      <h3>Réponse à l'exigence d'évolutivité (4.3)</h3>
+      <p>Architecture de contenu structurée pour accueillir sans refonte : podcasts (flux de contenu additionnel), espace militant actif, chatbot IA programme (via API découplée), module de don (intégration paiement conforme à la réglementation politique).</p>
+    </div>
+  </div>
+  <div class="callout reveal" style="margin-top:24px;">
+    <strong>Alternative envisagée</strong>
+    Architecture headless (frontend découplé) considérée puis écartée pour ce projet précis : le délai de 33 jours ouvrés et l'exigence d'autonomie éditoriale immédiate (5.1) rendaient ce choix incompatible avec le calendrier. Une option pertinente à réévaluer pour une refonte structurelle en Phase 2.
+  </div>
+  <div class="footer-slide">07 / 14 · Solidité technique et évolutivité</div>
+</section>
+
+<section id="s-access">
+  <span class="eyebrow reveal">Exigences techniques · 5.2 / 5.3</span>
+  <h2 class="title reveal">Accessibilité et performance</h2>
+  <div class="grid3 reveal">
+    <div class="card">
+      <h3>RGAA niveau AA</h3>
+      <p>Audit complet multi-outils : vérification manuelle (navigation clavier, lecteurs d'écran NVDA/JAWS/VoiceOver), pas uniquement un score automatisé. Jalon d'audit anticipé en cours de projet, pas en toute fin de recette.</p>
+    </div>
+    <div class="card">
+      <h3>Lighthouse &gt; 90</h3>
+      <p>Sur les 4 axes (performance, accessibilité, SEO, bonnes pratiques). Traitement spécifique des composants à risque : vidéo hero optimisée (poster image, lazy load), trombinoscope 103 élus en chargement progressif.</p>
+    </div>
+    <div class="card">
+      <h3>Core Web Vitals</h3>
+      <p>LCP &lt; 2,5s, CLS minimal, FID &lt; 100ms. Conception mobile-first, cohérente avec la majorité du trafic politique constatée sur mobile.</p>
+    </div>
+  </div>
+  <div class="footer-slide">08 / 14 · Accessibilité et performance</div>
+</section>
+
+<section id="s-references">
+  <span class="eyebrow reveal">Références et expérience · 15%</span>
+  <h2 class="title reveal">Nos références</h2>
+  <div class="callout warn reveal">
+    <strong>Transparence</strong>
+    ëtalik ne dispose pas, à ce jour, de référence dans le secteur politique ou institutionnel. Nos projets comparables en volume et en complexité technique relèvent d'autres secteurs, présentés ci-dessous avec des contacts vérifiables.
+  </div>
+  <div class="grid2 reveal" style="margin-top:28px;">
+    <div class="card" style="background:#fff;">
+      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556843/Logo_Groupe_Riester_sidbbv.png" alt="Groupe Riester" style="height:40px; margin-bottom:16px;">
+      <h3>Groupe Riester</h3>
+      <p><strong>Contact :</strong> Nicolas Bouyer, Directeur général, depuis sept. 2022<br>
+      <strong>Problématique :</strong> site marchand ancien, peu performant, trafic insuffisant.<br>
+      <strong>Solution :</strong> refonte complète sous PHP Symfony, CMS ëstorik (développement propriétaire, hors WordPress).<br>
+      <strong>Objectif atteint :</strong> augmentation du trafic et de la génération de leads.</p>
+    </div>
+    <div class="card" style="background:#fff;">
+      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556839/Logo_espace_h_cexa0k.jpg" alt="Espace H" style="height:40px; margin-bottom:16px; border-radius:6px;">
+      <h3>Espace H</h3>
+      <p><strong>Contact :</strong> Jordan Aouizerat, Responsable digital, et Muriel Pasten, Responsable marketing.<br>
+      <strong>Problématique :</strong> pas de véritable stratégie digitale, pas assez de leads générés.<br>
+      <strong>Solution :</strong> site business complet sur l'ensemble du groupe, univers de marques et pages dédiées, mise en avant des marques et diffusion des stocks de véhicules.<br>
+      <strong>Objectif atteint :</strong> augmentation du nombre de leads.</p>
+    </div>
+  </div>
+  <div class="footer-slide">09 / 14 · Références et expérience</div>
+</section>
+
+<section id="s-orga">
+  <span class="eyebrow reveal">Méthodologie et organisation</span>
+  <h2 class="title reveal">Organisation du projet</h2>
+  <div class="grid2 reveal">
+    <div class="card">
+      <h3>Pilotage midshore</h3>
+      <p>Un chef de projet basé à Paris, en interface directe et quotidienne avec votre équipe communication (Thomas Macé, Mickaël Rambaud), et en relais pour les arbitrages stratégiques avec la direction (Guillaume de Molliens, Aymeric Capmarty).</p>
+    </div>
+    <div class="card">
+      <h3>Développement à Madagascar</h3>
+      <p>Équipe de développement dédiée, même fuseau horaire, pilotée au quotidien depuis Paris. Réactivité assurée sur les allers-retours de validation, en particulier sur les contenus à portée politique sensible.</p>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:24px;">
+    <p style="font-size:13px; color:var(--ink-soft); margin-bottom:12px; font-weight:600;">RESSOURCES DÉDIÉES AU PROJET</p>
+    <div class="grid4">
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Chef de projet</h3><p>Paris</p></div>
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Lead développeur</h3><p>Madagascar</p></div>
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Designer UI/UX</h3><p>Madagascar</p></div>
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">QA Testeur / Référent RGAA</h3><p>Madagascar</p></div>
+    </div>
+  </div>
+  <div class="footer-slide">10 / 14 · Organisation du projet</div>
+</section>
+
+<section id="s-calendrier">
+  <span class="eyebrow reveal">Calendrier · 10%</span>
+  <h2 class="title reveal">Planning &amp; méthode de pilotage</h2>
+  <p class="subtitle reveal">Méthode Agile/Scrum, pilotage sous JIRA. Un espace dédié permet le lotissement technique du projet, le suivi des sprints de développement et l'ensemble de la recette, avec une réunion hebdomadaire de suivi.</p>
+  <div class="timeline reveal">
+    <div class="tl-step"><div class="tl-num">1</div><h4>Analyse &amp; cadrage</h4><div class="tl-week">Sem. 1</div><p>Accès techniques, contenus, périmètre validé.</p></div>
+    <div class="tl-step"><div class="tl-num">2</div><h4>Design &amp; direction artistique</h4><div class="tl-week">Sem. 1-2</div><p>Charte, ergonomie, validation des maquettes.</p></div>
+    <div class="tl-step"><div class="tl-num">3</div><h4>Développement</h4><div class="tl-week">Sem. 2-6</div><p>Lot 1 puis Lot 2, intégration CMS.</p></div>
+    <div class="tl-step"><div class="tl-num">4</div><h4>Tests &amp; recette</h4><div class="tl-week">Sem. 6-7</div><p>Recette technique, RGAA, intégration des contenus réels.</p></div>
+    <div class="tl-step"><div class="tl-num">5</div><h4>Déploiement</h4><div class="tl-week">Sem. 7-8</div><p>Mise en ligne, formation, PV de réception.</p></div>
+  </div>
+  <div class="callout warn reveal" style="margin-top:28px;">
+    <strong>Jalon critique : fourniture de contenu</strong>
+    La tenue de la date du 14 octobre 2026 est directement conditionnée à la fourniture des contenus par vos équipes (fiches des 103 élus, bilan chiffré par thématique, kit militant) selon un jalon à fixer conjointement en amont du développement.
+  </div>
+  <div class="footer-slide">11 / 14 · Calendrier</div>
+</section>
+
+<section id="s-devis">
+  <span class="eyebrow reveal">Compétitivité du devis · 10%</span>
+  <h2 class="title reveal">Devis détaillé</h2>
+  <table class="reveal">
+    <tr><th>Poste</th><th>Jours</th><th>TJM</th><th>Montant</th></tr>
+    <tr><td>Direction artistique + design system</td><td>16 j</td><td>180 €</td><td>2 880 €</td></tr>
+    <tr><td>Développement Lot 1 (socle prioritaire, 5 livrables)</td><td>30 j</td><td>180 €</td><td>5 400 €</td></tr>
+    <tr><td>Développement Lot 2 indispensable (hero + capture email)</td><td>5 j</td><td>180 €</td><td>900 €</td></tr>
+    <tr><td>Développement Lot 2 recommandé (5 fonctionnalités)</td><td>12 j</td><td>180 €</td><td>2 160 €</td></tr>
+    <tr><td>Transverse : audit RGAA renforcé, tests/compat, formation</td><td>15 j</td><td>180 €</td><td>2 700 €</td></tr>
+    <tr><td>Pilotage chef de projet (Paris)</td><td>20 j</td><td>450 €</td><td>9 000 €</td></tr>
+    <tr class="total-row"><td colspan="3">Total Lot 1 + Lot 2</td><td>23 040 €</td></tr>
+    <tr><td>Options (FAQ+recherche, canal messagerie, archives)</td><td>9 j</td><td>180 €</td><td>1 620 €</td></tr>
+    <tr class="total-row"><td colspan="3">Total avec options</td><td>24 660 €</td></tr>
+  </table>
+  <div class="grid3 reveal" style="margin-top:24px;">
+    <div class="card">
+      <h3>Hébergement</h3>
+      <p>France/UE, SLA ≥99,5%, anti-DDoS, sauvegarde quotidienne. Estimation indicative : 90-130 €/mois selon prestataire retenu. Compte ouvert au nom du groupe IDFR.</p>
+    </div>
+    <div class="card">
+      <h3>Maintenance (TMA), deux packs</h3>
+      <p><strong>Essentiel</strong> (12 j cumulables/an, 1 680 €/an) : incidents, corrections, mises à jour, support technique.<br>
+      <strong>Confort</strong> (18 j cumulables/an, 2 160 €/an) : Essentiel + supervision SLA/anti-DDoS, optimisation performance, gestion des demandes d'évolution.</p>
+    </div>
+    <div class="card">
+      <h3>Garantie post-lancement</h3>
+      <p>3 mois inclus après mise en production : bugs et assistance technique prioritaire pris en charge, avec engagement de résultat.</p>
+    </div>
+  </div>
+  <div class="footer-slide">12 / 14 · Devis détaillé</div>
+</section>
+
+<section id="s-contractuel">
+  <span class="eyebrow reveal">Modalités contractuelles · 9.4</span>
+  <h2 class="title reveal">Modalités contractuelles</h2>
+  <div class="grid2 reveal">
+    <div class="card">
+      <h3>Propriété intellectuelle et réversibilité</h3>
+      <p>Code source, maquettes et design system deviennent propriété exclusive du groupe IDFR au paiement intégral. Accès CMS, hébergement et nom de domaine détenus et restent détenus par le groupe, jamais par ëtalik. Changement de prestataire de maintenance possible sans blocage technique.</p>
+    </div>
+    <div class="card">
+      <h3>Confidentialité</h3>
+      <p>Engagement de confidentialité sur le contenu de cette consultation, la maquette Figma associée et l'ensemble des échanges, conforme à la section 11.1 du cahier des charges.</p>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:24px;">
+    <h3>Conditions générales de vente / projet de contrat</h3>
+    <p>Document à fournir en annexe, ou présenté lors de la soutenance de sélection, si ëtalik est retenu.</p>
+  </div>
+  <div class="card reveal" style="margin-top:24px;">
+    <h3>Modalités de paiement</h3>
+    <p><strong>40%</strong> à la signature, <strong>30%</strong> à la validation de la recette (Lot 1 + Lot 2), <strong>30%</strong> au PV de réception / mise en production.</p>
+  </div>
+  <div class="footer-slide">13 / 14 · Modalités contractuelles</div>
+</section>
+
+<section id="s-contact">
+  <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556023/etalik_logo_lnq3lt.jpg" alt="ëtalik" style="height:52px; border-radius:8px; margin-bottom:24px;" class="reveal">
+  <h2 class="title reveal" style="text-align:center;">Prêts à échanger</h2>
+  <p class="reveal">Disponibles pour la présentation orale du 25-26 août 2026 devant la direction du groupe.</p>
+  <a href="https://calendly.com/david-estorik-crm360/echanges-david-estorik" target="_blank" class="reveal" style="display:inline-block; margin-top:28px; background:#fff; color:var(--blue); font-weight:700; padding:14px 32px; border-radius:30px; text-decoration:none; font-size:15px; transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Prendre RDV avec David Descottes</a>
+  <div class="contact-row reveal">
+    <div><strong>David Descottes</strong>Fondateur, ëtalik</div>
+    <div><strong>contact@etalik.com</strong>06 38 16 18 58</div>
+    <div><strong>ëtalik</strong>6 Square Belsunce, 13001 Marseille</div>
+  </div>
+</section>
+
+<script>
+  const dots = document.querySelectorAll('#nav-dots a');
+  const sections = document.querySelectorAll('section');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const idx = [...sections].indexOf(e.target);
+        dots.forEach(d=>d.classList.remove('active'));
+        if(dots[idx]) dots[idx].classList.add('active');
+      }
+    });
+  }, {threshold:0.5});
+  sections.forEach(s=>io.observe(s));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const rio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>rio.observe(el));
+
+  window.addEventListener('scroll', ()=>{
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+</script>
+</body>
+</html>
