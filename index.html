@@ -255,6 +255,27 @@
 
   .total-row td{font-weight:700; background:var(--blue-tint); font-size:15px; color:var(--blue-dark);}
 
+  details.acc-item{
+    border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden;
+    background:var(--card);
+  }
+  details.acc-item summary{
+    cursor:pointer; padding:16px 20px; font-weight:600; font-size:14.5px;
+    display:flex; justify-content:space-between; align-items:center; list-style:none;
+  }
+  details.acc-item summary::-webkit-details-marker{ display:none; }
+  details.acc-item summary .acc-plus{
+    font-size:20px; color:var(--blue); transition:transform .25s; font-weight:400; line-height:1;
+  }
+  details.acc-item[open] summary .acc-plus{ transform:rotate(45deg); }
+  details.acc-item .acc-body{ padding:0 20px 16px; }
+  .acc-row{
+    display:flex; justify-content:space-between; gap:16px; padding:9px 0;
+    border-top:1px solid var(--line); font-size:13.5px; color:var(--ink-soft);
+  }
+  .acc-row:first-child{ border-top:none; }
+  .acc-row span:last-child{ color:var(--blue-dark); font-weight:600; white-space:nowrap; }
+
   .tech-pill{
     display:inline-block; padding:6px 14px; border-radius:20px; background:var(--white);
     border:1px solid var(--line); font-size:13px; font-weight:600; margin:4px; color:var(--ink);
@@ -610,9 +631,10 @@
   </div>
   <div class="reveal" style="margin-top:24px;">
     <p style="font-size:13px; color:var(--ink-soft); margin-bottom:12px; font-weight:600;">RESSOURCES DÉDIÉES AU PROJET</p>
-    <div class="grid4">
-      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Chef de projet</h3><p>ëtalik</p></div>
-      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Lead développeur</h3><p>ëtalik</p></div>
+    <div class="grid3">
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Chef de projet</h3><p>Paris</p></div>
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Business Analyst (BA)</h3><p>ëtalik</p></div>
+      <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Développeurs fullstack</h3><p>ëtalik</p></div>
       <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Designer UI/UX</h3><p>ëtalik</p></div>
       <div class="card" style="padding:18px;"><h3 style="font-size:14px;">QA Testeur / Référent RGAA</h3><p>ëtalik</p></div>
     </div>
@@ -625,11 +647,11 @@
   <h2 class="title reveal">Planning &amp; méthode de pilotage</h2>
   <p class="subtitle reveal">Méthode Agile/Scrum, pilotage sous JIRA. Un espace dédié permet le lotissement technique du projet, le suivi des sprints de développement et l'ensemble de la recette, avec une réunion hebdomadaire de suivi.</p>
   <div class="timeline reveal">
-    <div class="tl-step"><div class="tl-num">1</div><h4>Analyse &amp; cadrage</h4><div class="tl-week">Sem. 1</div><p>Accès techniques, contenus, périmètre validé.</p></div>
-    <div class="tl-step"><div class="tl-num">2</div><h4>Design &amp; direction artistique</h4><div class="tl-week">Sem. 1-2</div><p>Charte, ergonomie, validation des maquettes.</p></div>
-    <div class="tl-step"><div class="tl-num">3</div><h4>Développement</h4><div class="tl-week">Sem. 2-6</div><p>Lot 1 puis Lot 2, intégration CMS.</p></div>
-    <div class="tl-step"><div class="tl-num">4</div><h4>Tests &amp; recette</h4><div class="tl-week">Sem. 6-7</div><p>Recette technique, RGAA, intégration des contenus réels.</p></div>
-    <div class="tl-step"><div class="tl-num">5</div><h4>Déploiement</h4><div class="tl-week">Sem. 7-8</div><p>Mise en ligne, formation, PV de réception.</p></div>
+    <div class="tl-step"><div class="tl-num">1</div><h4>Analyse &amp; cadrage</h4><div class="tl-week">Sem. 1 (31.08 → 04.09)</div><p>Accès techniques, contenus, périmètre validé.</p></div>
+    <div class="tl-step"><div class="tl-num">2</div><h4>Design &amp; direction artistique</h4><div class="tl-week">Sem. 1-2 (→ 11.09)</div><p>Charte, ergonomie, validation des maquettes.</p></div>
+    <div class="tl-step"><div class="tl-num">3</div><h4>Développement</h4><div class="tl-week">Sem. 2-5 (→ 02.10)</div><p>Lot 1 puis Lot 2, intégration CMS.</p></div>
+    <div class="tl-step"><div class="tl-num">4</div><h4>Tests &amp; recette</h4><div class="tl-week">Sem. 5-6 (→ 09.10)</div><p>Recette technique, RGAA, intégration des contenus réels.</p></div>
+    <div class="tl-step"><div class="tl-num">5</div><h4>Déploiement</h4><div class="tl-week">Sem. 6-7, le 14.10</div><p>Mise en ligne, formation, PV de réception.</p></div>
   </div>
   <div class="callout warn reveal" style="margin-top:28px;">
     <strong>Jalon critique : fourniture de contenu</strong>
@@ -645,18 +667,18 @@
   <div class="grid2 reveal">
     <div class="card" style="padding:36px;">
       <p style="font-size:13px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">Offre principale · Lot 1 + Lot 2</p>
-      <p style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--blue);">24 500 €HT</p>
+      <p style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--blue);">23 250 €HT</p>
     </div>
     <div class="card" style="padding:36px;">
       <p style="font-size:13px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">Avec l'ensemble des options</p>
-      <p style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--blue);">26 750 €HT</p>
+      <p style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--blue);">25 500 €HT</p>
     </div>
   </div>
   <div class="grid4 reveal" style="margin-top:24px;">
     <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Hébergement</h3><p>19,99 €HT/mois</p></div>
     <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Maintenance corrective</h3><p>1 500 €/an</p></div>
     <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Maintenance évolutive</h3><p>Sur devis, 250 €/j</p></div>
-    <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Garantie incluse</h3><p>6 mois</p></div>
+    <div class="card" style="padding:18px;"><h3 style="font-size:14px;">Garantie incluse</h3><p>12 mois</p></div>
   </div>
   <div class="footer-slide">13 / 16 · Synthèse financière</div>
 </section>
@@ -671,11 +693,80 @@
     <tr><td>Développement Lot 2 indispensable (hero + capture email)</td><td>5 j</td><td>250 €</td><td>1 250 €</td></tr>
     <tr><td>Développement Lot 2 recommandé (5 fonctionnalités)</td><td>12 j</td><td>250 €</td><td>3 000 €</td></tr>
     <tr><td>Transverse : audit RGAA renforcé, tests/compat, formation</td><td>15 j</td><td>250 €</td><td>3 750 €</td></tr>
-    <tr><td>Pilotage chef de projet</td><td>20 j</td><td>250 €</td><td>5 000 €</td></tr>
-    <tr class="total-row"><td colspan="3">Total Lot 1 + Lot 2</td><td>24 500 €</td></tr>
+    <tr><td>Pilotage chef de projet</td><td>15 j</td><td>250 €</td><td>3 750 €</td></tr>
+    <tr class="total-row"><td colspan="3">Total Lot 1 + Lot 2 (93 jours-homme)</td><td>23 250 €</td></tr>
     <tr><td>Options (FAQ+recherche, canal messagerie, archives)</td><td>9 j</td><td>250 €</td><td>2 250 €</td></tr>
-    <tr class="total-row"><td colspan="3">Total avec options</td><td>26 750 €</td></tr>
+    <tr class="total-row"><td colspan="3">Total avec options (102 jours-homme)</td><td>25 500 €</td></tr>
   </table>
+
+  <p class="reveal" style="font-size:13px; color:var(--ink-soft); margin-top:28px; margin-bottom:12px; font-weight:600;">DÉTAIL PAR POSTE, TÂCHES ET LIVRABLES</p>
+
+  <details class="acc-item reveal">
+    <summary>Direction artistique + design system <span>16 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>Atelier de cadrage direction artistique</span><span>2 j</span></div>
+      <div class="acc-row"><span>Maquettes desktop (6 gabarits)</span><span>6 j</span></div>
+      <div class="acc-row"><span>Déclinaisons tablette / mobile</span><span>4 j</span></div>
+      <div class="acc-row"><span>Design system (composants, typo, couleurs, grille)</span><span>4 j</span></div>
+    </div>
+  </details>
+
+  <details class="acc-item reveal">
+    <summary>Lot 1, socle prioritaire <span>30 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>Atelier de cadrage &amp; spécifications fonctionnelles (BA, user stories)</span><span>3 j</span></div>
+      <div class="acc-row"><span>Architecture technique &amp; configuration CMS (rôles, workflow de validation)</span><span>3 j</span></div>
+      <div class="acc-row"><span>Développement des 5 pages du socle (Présentation, Bilan, S'engager, Actualités, Désintox)</span><span>22 j</span></div>
+      <div class="acc-row"><span>SEO technique (sitemap, métadonnées dynamiques, Schema.org)</span><span>2 j</span></div>
+    </div>
+  </details>
+
+  <details class="acc-item reveal">
+    <summary>Lot 2, indispensable <span>5 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>Bandeau d'accueil vidéo (hero)</span><span>3 j</span></div>
+      <div class="acc-row"><span>Capture email page d'accueil</span><span>2 j</span></div>
+    </div>
+  </details>
+
+  <details class="acc-item reveal">
+    <summary>Lot 2, recommandé <span>12 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>Vidéos intégrées natives</span><span>2 j</span></div>
+      <div class="acc-row"><span>Agenda institutionnel + inscription en ligne</span><span>3 j</span></div>
+      <div class="acc-row"><span>Adhésion segmentée (CRM léger)</span><span>3 j</span></div>
+      <div class="acc-row"><span>Pop-up capture email (arrivée / exit intent)</span><span>2 j</span></div>
+      <div class="acc-row"><span>Partage multi-canal + intégrations tierces (réseaux sociaux, emailing, analytics, cartographie)</span><span>2 j</span></div>
+    </div>
+  </details>
+
+  <details class="acc-item reveal">
+    <summary>Transverse <span>15 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>Accessibilité RGAA niveau AA (audit multi-outils + remédiation)</span><span>8 j</span></div>
+      <div class="acc-row"><span>Sécurité &amp; conformité RGPD (cookies, confidentialité, droit à l'oubli)</span><span>2 j</span></div>
+      <div class="acc-row"><span>Recette fonctionnelle, corrections, tests multi-navigateurs, performance</span><span>3 j</span></div>
+      <div class="acc-row"><span>Mise en production &amp; configuration hébergement</span><span>1 j</span></div>
+      <div class="acc-row"><span>Documentation technique + guide CMS + formation équipe (2h min)</span><span>1 j</span></div>
+    </div>
+  </details>
+
+  <details class="acc-item reveal">
+    <summary>Pilotage chef de projet <span>15 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>Gestion de projet / pilotage, transverse sur toute la durée du projet</span><span>15 j</span></div>
+    </div>
+  </details>
+
+  <details class="acc-item reveal">
+    <summary>Options <span>9 j <span class="acc-plus">+</span></span></summary>
+    <div class="acc-body">
+      <div class="acc-row"><span>FAQ + moteur de recherche interne</span><span>3 j</span></div>
+      <div class="acc-row"><span>Canal de messagerie officiel (Telegram/WhatsApp)</span><span>1 j</span></div>
+      <div class="acc-row"><span>Archives consultables des interventions</span><span>5 j</span></div>
+    </div>
+  </details>
+
   <p class="reveal" style="font-size:13px; color:var(--ink-soft); margin-top:28px; margin-bottom:12px; font-weight:600;">COÛTS RÉCURRENTS · 9.3</p>
   <div class="grid3 reveal">
     <div class="card">
@@ -694,7 +785,7 @@
   <p class="reveal" style="font-size:13px; color:var(--ink-soft); margin-top:24px; margin-bottom:12px; font-weight:600;">GARANTIE</p>
   <div class="card reveal">
     <h3>Garantie post-lancement</h3>
-    <p>6 mois inclus après mise en production : bugs et assistance technique prioritaire pris en charge, avec engagement de résultat. Distincte des coûts récurrents ci-dessus, sans surcoût pendant cette période.</p>
+    <p>12 mois inclus après mise en production : bugs et assistance technique prioritaire pris en charge, avec engagement de résultat. Distincte des coûts récurrents ci-dessus, sans surcoût pendant cette période.</p>
   </div>
   <div class="footer-slide">14 / 16 · Devis détaillé</div>
 </section>
