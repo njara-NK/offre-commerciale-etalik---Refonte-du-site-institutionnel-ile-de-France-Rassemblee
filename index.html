@@ -119,6 +119,19 @@
     color:#fff; font-size:14px; font-weight:700;
   }
   #topbar .meta{ font-size:13px; color:var(--ink-soft); }
+  #topnav{ display:flex; gap:26px; align-items:center; }
+  #topnav a{
+    font-size:12px; font-weight:600; color:var(--ink-soft); text-decoration:none;
+    text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; transition:color .2s;
+    position:relative; padding-bottom:3px;
+  }
+  #topnav a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1.5px;
+    background:var(--blue); transition:width .25s ease;
+  }
+  #topnav a:hover::after{ width:100%; }
+  #topnav a:hover{ color:var(--blue); }
+  @media (max-width:1100px){ #topnav{display:none;} }
 
   #s-cover{
     background:linear-gradient(135deg, var(--blue-tint2) 0%, #F7F9FF 55%, #FFFFFF 100%);
@@ -364,7 +377,16 @@
 
 <div id="topbar">
   <div class="logo"><a href="https://etalik.com" target="_blank" style="display:inline-block; line-height:0;"><img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556023/etalik_logo_lnq3lt.jpg" alt="ëtalik" style="height:72px; border-radius:8px;"></a></div>
-  <div class="meta">Proposition · Groupe Île-de-France Rassemblée · Confidentiel</div>
+  <nav id="topnav">
+    <a href="#s-qui">Prestataire</a>
+    <a href="#s-perimetre">Périmètre</a>
+    <a href="#s-da">Direction artistique</a>
+    <a href="#s-technique">Solution technique</a>
+    <a href="#s-references">Références</a>
+    <a href="#s-calendrier">Planning</a>
+    <a href="#s-recap">Budget</a>
+    <a href="#s-contractuel">Contrat</a>
+  </nav>
 </div>
 
 <nav id="nav-dots">
@@ -381,7 +403,6 @@
   <h1 class="reveal">Refonte du site institutionnel<br><span class="accent">Île-de-France Rassemblée</span></h1>
   <p class="desc reveal">Proposition technique, créative et financière présentée par ëtalik, en réponse au cahier des charges du 13.07.2026.</p>
   <div class="cover-meta reveal">
-    <div><strong>18.08.2026</strong>Date de remise</div>
     <div><strong>ëtalik</strong>Filiale LYS INVEST</div>
     <div><strong>Confidentiel</strong>Diffusion restreinte</div>
   </div>
@@ -390,7 +411,7 @@
 <section id="s-qui">
   <span class="eyebrow reveal">Présentation du prestataire · 9.1</span>
   <h2 class="title reveal">Qui sommes-nous</h2>
-  <p class="subtitle reveal">ëtalik est une ESN (Entreprise de Services du Numérique) spécialisée dans l'accompagnement des entreprises et institutions pour leur transformation digitale et le développement de solutions web et applicatives sur mesure. Nous réalisons nos projets au forfait, avec la possibilité d'intégrer des modules développés sur mesure pour répondre précisément aux besoins de chaque client. Présents à Paris et à SOISSONS.</p>
+  <p class="subtitle reveal">ëtalik est une ESN (Entreprise de Services du Numérique) spécialisée dans l'accompagnement des entreprises et institutions pour leur transformation digitale et le développement de solutions web et applicatives sur mesure. Nous réalisons nos projets au forfait, avec la possibilité d'intégrer des modules développés sur mesure pour répondre précisément aux besoins de chaque client. Présents à Marseille et à Paris.</p>
   <div class="grid3 reveal">
     <div class="card">
       <h3>Structure</h3>
@@ -520,8 +541,8 @@
     <a href="https://www.figma.com/proto/ypqbMXjVAcn8w4OaWSOI4d/Ile-de-France?node-id=41-3&p=f&t=r1M6WEsRyfYVwr7D-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1" target="_blank" class="cta-btn" style="margin-top:14px;">Voir la maquette Figma de référence</a>
   </div>
   <div class="callout reveal" style="margin-top:28px;">
-    <strong>Notre engagement de cohérence</strong>
-    Toute proposition de direction artistique sera présentée en regard direct de votre maquette Figma et de votre charte graphique (Annexe C), avant tout développement, pour validation par votre équipe communication.
+    <strong>Notre méthode de livraison</strong>
+    Toutes les maquettes sont livrées et validées sur Figma, écran par écran, avant le démarrage du développement. Aucune interface n'est codée tant qu'elle n'a pas été validée par votre équipe communication sur Figma.
   </div>
   <div class="footer-slide">06 / 16 · Direction artistique</div>
 </section>
@@ -822,7 +843,7 @@
   <div class="contact-row reveal">
     <div><strong>David Descottes</strong>Fondateur, ëtalik</div>
     <div><strong>contact@etalik.com</strong>06 38 16 18 58</div>
-    <div><strong>ëtalik</strong>6 Square Belsunce, 13001 Marseille</div>
+    <div><strong>ëtalik</strong>175 avenue de Versailles, 75016 Paris</div>
   </div>
 </section>
 
