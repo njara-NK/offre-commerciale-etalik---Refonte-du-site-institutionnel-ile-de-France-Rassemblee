@@ -289,6 +289,13 @@
   .acc-row:first-child{ border-top:none; }
   .acc-row span:last-child{ color:var(--blue-dark); font-weight:600; white-space:nowrap; }
 
+  .ref-label{
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--blue);
+    font-weight:700; margin-top:12px; margin-bottom:3px;
+  }
+  .ref-label:first-of-type{ margin-top:4px; }
+  .ref-text{ font-size:13.5px; color:var(--ink-soft); }
+
   .tech-pill{
     display:inline-block; padding:6px 14px; border-radius:20px; background:var(--white);
     border:1px solid var(--line); font-size:13px; font-weight:600; margin:4px; color:var(--ink);
@@ -616,22 +623,38 @@
     <strong>Transparence</strong>
     ëtalik ne dispose pas, à ce jour, de référence dans le secteur politique ou institutionnel. Nos projets comparables en volume et en complexité technique relèvent d'autres secteurs, présentés ci-dessous avec des contacts vérifiables.
   </div>
-  <div class="grid2 reveal" style="margin-top:28px;">
+  <div class="grid4 reveal" style="margin-top:28px;">
     <div class="card" style="background:#fff;">
-      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556843/Logo_Groupe_Riester_sidbbv.png" alt="Groupe Riester" style="height:70px; margin-bottom:16px;">
-      <h3>Groupe Riester</h3>
-      <p><strong>Contact :</strong> Nicolas Bouyer, Directeur général, depuis sept. 2022<br>
-      <strong>Problématique :</strong> site marchand ancien, peu performant, trafic insuffisant.<br>
-      <strong>Solution :</strong> refonte complète sous PHP Symfony, CMS ëstorik (développement propriétaire, hors WordPress).<br>
-      <strong>Objectif atteint :</strong> augmentation du trafic et de la génération de leads.</p>
+      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556843/Logo_Groupe_Riester_sidbbv.png" alt="Groupe Riester" style="height:70px; margin-bottom:8px;">
+      <p class="ref-label">Secteur</p><p class="ref-text">Distribution automobile multi-marques</p>
+      <p class="ref-label">Contact</p><p class="ref-text">Nicolas Bouyer, Directeur général</p>
+      <p class="ref-label">Problématique</p><p class="ref-text">Site marchand ancien, peu performant, trafic insuffisant.</p>
+      <p class="ref-label">Solution</p><p class="ref-text">Refonte complète du site marchand.</p>
+      <p class="ref-label">Technologie</p><p class="ref-text">PHP Symfony, CMS ëstorik</p>
     </div>
     <div class="card" style="background:#fff;">
-      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556839/Logo_espace_h_cexa0k.jpg" alt="Espace H" style="height:70px; margin-bottom:16px; border-radius:6px;">
-      <h3>Espace H</h3>
-      <p><strong>Contact :</strong> Jordan Aouizerat, Responsable digital, et Muriel Pasten, Responsable marketing.<br>
-      <strong>Problématique :</strong> pas de véritable stratégie digitale, pas assez de leads générés.<br>
-      <strong>Solution :</strong> site business complet sur l'ensemble du groupe, univers de marques et pages dédiées, mise en avant des marques et diffusion des stocks de véhicules.<br>
-      <strong>Objectif atteint :</strong> augmentation du nombre de leads.</p>
+      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784556839/Logo_espace_h_cexa0k.jpg" alt="Espace H" style="height:70px; margin-bottom:8px; border-radius:6px;">
+      <p class="ref-label">Secteur</p><p class="ref-text">Distribution automobile multi-marques</p>
+      <p class="ref-label">Contact</p><p class="ref-text">Jordan Aouizerat, Responsable digital, et Muriel Pasten, Responsable marketing</p>
+      <p class="ref-label">Problématique</p><p class="ref-text">Pas de véritable stratégie digitale, pas assez de leads générés.</p>
+      <p class="ref-label">Solution</p><p class="ref-text">Site business complet sur l'ensemble du groupe, univers de marques et pages dédiées, diffusion des stocks de véhicules.</p>
+      <p class="ref-label">Technologie</p><p class="ref-text">PHP, React</p>
+    </div>
+    <div class="card" style="background:#fff;">
+      <div style="background:#1C1C25; border-radius:8px; padding:12px 16px; display:inline-block; margin-bottom:8px;"><img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784723057/Logo_TCG_a7w2iq.png" alt="Station TCG" style="height:46px; display:block;"></div>
+      <p class="ref-label">Secteur</p><p class="ref-text">Distribution automatisée de produits de collection (Pokémon, One Piece, Lorcana, cartes sportives)</p>
+      <p class="ref-label">Contact</p><p class="ref-text">Bruno Rambaud, fondateur</p>
+      <p class="ref-label">Problématique</p><p class="ref-text">Activité physique (distributeurs automatiques à Marseille) sans aucun prolongement digital, ni site, ni outil de gestion, ni lien avec les clients après l'achat.</p>
+      <p class="ref-label">Solution</p><p class="ref-text">Écosystème complet : site web, application mobile avec programme de fidélité, back-office de gestion. En production.</p>
+      <p class="ref-label">Technologie</p><p class="ref-text">PHP Symfony, Vue.js, Flutter</p>
+    </div>
+    <div class="card" style="background:#fff;">
+      <img src="https://res.cloudinary.com/dbquub3ug/image/upload/v1784724110/logo_combo_sexsut.webp" alt="Combo Locations" style="height:70px; margin-bottom:8px;">
+      <p class="ref-label">Secteur</p><p class="ref-text">Location de courte durée</p>
+      <p class="ref-label">Contact</p><p class="ref-text">Bruno Bansard, indépendant depuis 16 ans</p>
+      <p class="ref-label">Problématique</p><p class="ref-text">Site ancien mais bon référencement historique (20 ans), impossible à mettre à jour ou faire monter en version sans risquer de le perdre.</p>
+      <p class="ref-label">Solution</p><p class="ref-text">Refonte complète sous WordPress, choix du client pour préserver son référencement acquis.</p>
+      <p class="ref-label">Technologie</p><p class="ref-text">WordPress (Divi), PHP</p>
     </div>
   </div>
   <div class="footer-slide">10 / 16 · Références et expérience</div>
